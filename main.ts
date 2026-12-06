@@ -442,7 +442,7 @@ const STORIES: Story[] = [
     tag: 'MARKETS',
     accent: GOLD,
     icon: 'chip',
-    headline: "NVIDIA DELAYS 10-Q AS HUANG FORGETS 260 TIMES",
+    headline: "NVIDIA DELAYS 10-Q AS HUANG CAN'T RECALL 138 TIMES",
     body: "Huang said 'I don't recall' 138 times in testimony. Nasdaq falls 2.4%.",
   },
   {
