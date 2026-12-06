@@ -459,6 +459,30 @@ const TICKER =
   'TRUMP PUSHES $1.5 TRILLION DEFENCE BUDGET - MI6 CHIEF WARNS OF SEVERE AI RISKS - TUNISIA: 23 MIGRANTS DEAD, 4 CHILDREN - ' +
   'LAGARDE CHOSEN AS NEXT WEF CHAIR - TRUMP PARDONS BILLIE HOLIDAY, 70 YEARS ON - CUBA: PLANE DROPS LEAFLETS OVER HAVANA';
 
+// ---------------------------------------------------------------------------
+// Story-data guard: refuse to render when the front-page ledger is broken.
+// A blank headline or body would print an empty card, so check the ledger
+// before any pixel is drawn.
+// ---------------------------------------------------------------------------
+
+function verifyStoryLedger(stories: Story[], heroHeadline: string): void {
+  if (stories.length === 0) {
+    throw new Error('story ledger is empty: nothing to print on the front page');
+  }
+  if (heroHeadline.trim() === '') {
+    throw new Error('hero story is missing its headline');
+  }
+  for (let i = 0; i < stories.length; i += 1) {
+    const card = stories[i]!;
+    if (card.headline.trim() === '') {
+      throw new Error(`story card ${i} (${card.tag}) has no headline`);
+    }
+    if (card.body.trim() === '') {
+      throw new Error(`story card ${i} (${card.tag}) has no body text`);
+    }
+  }
+}
+
 function drawFrontPage(): Canvas {
   const cv = new Canvas();
   const MX = 30; // side margin
@@ -575,6 +599,7 @@ function digestHex(data: Buffer): string {
 
 function run(): void {
   const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? '/output';
+  verifyStoryLedger(STORIES, 'US MILITARY EXECUTES FORT HOOD SHOOTER BY FIRING SQUAD');
   const png = encodePng(drawFrontPage());
   mkdirSync(outDir, { recursive: true });
   const target = join(outDir, 'entry.png');
